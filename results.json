@@ -1,0 +1,180 @@
+{
+  "dataset": {
+    "papers": 2708,
+    "word_features": 1433,
+    "classes": 7,
+    "citation_links": 5429,
+    "train": 140,
+    "val": 500,
+    "test": 1000,
+    "largest_class_test_share": 0.308
+  },
+  "split": {
+    "train_per_class": 20,
+    "val": 500,
+    "test": 1000,
+    "seed": 42
+  },
+  "hyper": {
+    "hidden": 16,
+    "dropout": 0.5,
+    "lr": 0.01,
+    "weight_decay": 0.0005,
+    "epochs": 300,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "gcn": {
+    "runs": [
+      {
+        "seed": 0,
+        "best_epoch": 299,
+        "val_acc": 0.728,
+        "test_acc": 0.759
+      },
+      {
+        "seed": 1,
+        "best_epoch": 285,
+        "val_acc": 0.714,
+        "test_acc": 0.758
+      },
+      {
+        "seed": 2,
+        "best_epoch": 299,
+        "val_acc": 0.712,
+        "test_acc": 0.76
+      },
+      {
+        "seed": 3,
+        "best_epoch": 299,
+        "val_acc": 0.722,
+        "test_acc": 0.76
+      },
+      {
+        "seed": 4,
+        "best_epoch": 290,
+        "val_acc": 0.7,
+        "test_acc": 0.762
+      }
+    ],
+    "test_mean": 0.7598,
+    "test_std": 0.001326649916142161,
+    "val_mean": 0.7152
+  },
+  "seconds_neural": 65.8,
+  "mlp": {
+    "runs": [
+      {
+        "seed": 0,
+        "best_epoch": 290,
+        "val_acc": 0.538,
+        "test_acc": 0.56
+      },
+      {
+        "seed": 1,
+        "best_epoch": 295,
+        "val_acc": 0.548,
+        "test_acc": 0.543
+      },
+      {
+        "seed": 2,
+        "best_epoch": 292,
+        "val_acc": 0.534,
+        "test_acc": 0.554
+      },
+      {
+        "seed": 3,
+        "best_epoch": 294,
+        "val_acc": 0.544,
+        "test_acc": 0.552
+      },
+      {
+        "seed": 4,
+        "best_epoch": 244,
+        "val_acc": 0.548,
+        "test_acc": 0.557
+      }
+    ],
+    "test_mean": 0.5532000000000001,
+    "test_std": 0.005775811631277466,
+    "val_mean": 0.5424
+  },
+  "sgc": {
+    "hops": 3,
+    "hop_sweep": {
+      "2": {
+        "val_acc": 0.7600000000000001,
+        "test_acc": 0.785
+      },
+      "3": {
+        "val_acc": 0.782,
+        "test_acc": 0.803
+      },
+      "4": {
+        "val_acc": 0.766,
+        "test_acc": 0.8000000000000002
+      },
+      "5": {
+        "val_acc": 0.7760000000000001,
+        "test_acc": 0.81
+      }
+    },
+    "runs": [
+      {
+        "seed": 0,
+        "val_acc": 0.782,
+        "test_acc": 0.803
+      },
+      {
+        "seed": 1,
+        "val_acc": 0.782,
+        "test_acc": 0.803
+      },
+      {
+        "seed": 2,
+        "val_acc": 0.782,
+        "test_acc": 0.803
+      },
+      {
+        "seed": 3,
+        "val_acc": 0.782,
+        "test_acc": 0.803
+      },
+      {
+        "seed": 4,
+        "val_acc": 0.782,
+        "test_acc": 0.803
+      }
+    ],
+    "test_mean": 0.8030000000000002,
+    "test_std": 1.1102230246251565e-16
+  },
+  "seconds_sgc": 41.1,
+  "baselines": {
+    "majority_class": {
+      "train_label_majority_test_acc": 0.105,
+      "dataset_prior_test_acc": 0.308,
+      "dataset_prior_class": "Neural_Networks"
+    },
+    "logistic_regression": {
+      "C": 0.1,
+      "val_acc": 0.548,
+      "test_acc": 0.569
+    },
+    "label_spreading": {
+      "n_neighbors": 20,
+      "val_acc": 0.426,
+      "test_acc": 0.444
+    },
+    "graph_label_propagation": {
+      "alpha": 0.99,
+      "val_acc": 0.668,
+      "test_acc": 0.694
+    }
+  }
+}
